@@ -1,4 +1,4 @@
-# GA6 Night Chart Report
+# Revenue extraction
 
-- Assignment: `4cf4fc25a8b42b6d5f407fb1`
-- Dates: `12`
+Exact daily revenue (whole USD) read from the digit images embedded in the interactive chart (the tooltip images, not the chart's bucketed y-positions).
+See extract.txt for the reproducible method.

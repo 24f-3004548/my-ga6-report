@@ -1,4 +1,6 @@
-Headless Playwright + LLM cloud agent (GitHub Actions):
-1. Polled GA6 every 25s using authenticated browser storage state.
-2. Intercepted network JSON/text, probed Chart.js/Plotly/Highcharts/SVG DOM, and swept hover tooltips.
-3. Extracted and schema-validated whole-dollar integers per date code, then pushed an atomic commit.
+Method (reproducible):
+1. Open the saved chart HTML; the inline script holds a `points` array with D01..D12, each with a base64 PNG (96x33, pixel-font digits) showing the exact revenue.
+2. Decode each PNG (python: re + base64 + PIL), upscale 4x with nearest-neighbour, stack them in one image.
+3. Read the 5 digits per image visually; cross-check that identical digits produce identical glyph bitmaps across images.
+4. Ignore the `bucket` field: it is a coarse axis position, not the revenue.
+5. Write report.json: {"assignment": <ID shown on chart>, "values": {date: integer}}.
